@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekend Price Board — Black Friday &amp; Cyber Monday deals checked Nov 28, 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#f4efe6;color:#1c1a17}
+header{background:#171512;color:#f7f1e3;padding:13px 20px 10px;border-bottom:6px solid #d97706}
+.brand{font-size:25px;font-weight:700;letter-spacing:.2px}
+.brand span{color:#f5b942}
+.sub{margin-top:3px;font-size:12.5px;line-height:1.45;color:#e8dfca;max-width:980px}
+.stamp{display:inline-block;margin-top:6px;background:#f5b942;color:#171512;font-weight:700;font-size:12px;padding:4px 9px;border-radius:999px}
+main{max-width:1240px;margin:0 auto;padding:10px 16px 28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 8px}
+.stat{background:#fffdf7;border:2px solid #1c1a17;border-radius:10px;padding:8px 11px;box-shadow:3px 3px 0 #1c1a17}
+.stat b{display:block;font-size:21px;line-height:1}
+.stat small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6b6252}
+.controls{background:#fffdf7;border:2px solid #1c1a17;border-radius:12px;padding:10px;box-shadow:3px 3px 0 #1c1a17}
+.controls h2{margin:0 0 6px;font-size:15px}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:8px}
+label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6b6252;display:block;margin-bottom:4px}
+input,select{width:100%;padding:7px;border:1.5px solid #1c1a17;border-radius:8px;background:#fff;font-size:14px;color:#1c1a17}
+button{cursor:pointer;border:1.5px solid #1c1a17;border-radius:8px;background:#171512;color:#f7f1e3;padding:9px 12px;font-weight:700;font-size:13px}
+button.light{background:#fff;color:#1c1a17}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px;font-size:12px;align-items:center}
+.pill{display:inline-block;padding:3px 8px;border-radius:999px;border:1.5px solid #1c1a17;font-weight:700;font-size:11px;white-space:nowrap}
+.real{background:#157347;color:#fff}.fair{background:#f5b942;color:#171512}.weak{background:#e7e0cf;color:#5b5343}
+.count{font-weight:700;font-size:13.5px;margin:9px 2px 7px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#fffdf7;border:2px solid #1c1a17;border-radius:12px;padding:10px;box-shadow:3px 3px 0 #1c1a17;display:flex;flex-direction:column;gap:5px}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b6252;font-weight:700}
+.store{background:#171512;color:#f5b942;padding:3px 7px;border-radius:6px}
+h3{margin:0;font-size:16px;line-height:1.22}
+.prices{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.price{font-size:24px;font-weight:700}
+.was{text-decoration:line-through;color:#7a7160;font-size:15px}
+.off{background:#b42318;color:#fff;font-weight:700;padding:3px 7px;border-radius:6px;font-size:13px}
+.save{font-size:13px;font-weight:700;color:#157347}
+.note{font-size:12.5px;line-height:1.45;color:#3d382f}
+.checked{font-size:11.5px;line-height:1.45;color:#6b6252;border-top:1px dashed #c9bfa8;padding-top:7px}
+.actions{display:flex;gap:8px;margin-top:auto}
+.actions a{flex:1;text-align:center;text-decoration:none;background:#d97706;color:#fff;border:1.5px solid #1c1a17;border-radius:8px;padding:9px 6px;font-weight:700;font-size:13px}
+.actions button{flex:1;background:#fff;color:#1c1a17}
+.empty{background:#fffdf7;border:2px dashed #1c1a17;border-radius:12px;padding:22px;text-align:center;font-weight:700}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 26px;font-size:12.5px;line-height:1.6;color:#5b5343}
+.overlay{position:fixed;inset:0;background:rgba(20,18,15,.72);display:none;align-items:flex-start;justify-content:center;padding:22px 12px;z-index:5}
+.overlay.open{display:flex}
+.sheet{background:#fffdf7;border:3px solid #1c1a17;border-radius:14px;max-width:760px;width:100%;padding:18px;box-shadow:6px 6px 0 #1c1a17;max-height:92vh;overflow:auto}
+.sheet h2{margin:4px 0 8px;font-size:24px;line-height:1.2}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+td,th{border:1.5px solid #1c1a17;padding:8px;text-align:left}
+th{background:#f4efe6}
+.biglink{display:inline-block;background:#d97706;color:#fff;text-decoration:none;border:2px solid #1c1a17;border-radius:9px;padding:11px 14px;font-weight:700;margin-top:8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.brand{font-size:23px}.price{font-size:25px}main{padding:12px 10px 22px}.row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">Weekend <span>Price Board</span></div>
+<div class="sub">Black Friday (Fri Nov 27) and Cyber Monday (Mon Nov 30) deals, each with its store, sale price, usual price, discount and the time its price was read. Search and filter by category, store and discount.</div>
+<span class="stamp">Prices read Sat Nov 28, 2026 · 17:56 UTC</span>
+</header>
+<main>
+<section class="stats" id="stats" aria-label="Board summary"></section>
+<section class="controls" aria-label="Search and filters">
+<h2>Find a deal</h2>
+<div class="row">
+<div><label for="q">Search product or store</label><input id="q" type="search" placeholder="Try AirPods or TV"></div>
+<div><label for="cat">Category</label><select id="cat"></select></div>
+<div><label for="store">Store</label><select id="store"></select></div>
+<div><label for="minoff">Min discount</label><select id="minoff"><option value="0">Any discount</option><option value="20">20% or more</option><option value="40">40% or more</option><option value="50">50% or more</option></select></div>
+<div><label for="sort">Sort by</label><select id="sort"><option value="discount">Biggest discount</option><option value="saving">Biggest saving $</option><option value="price-low">Lowest price</option><option value="price-high">Highest price</option></select></div>
+<div><label for="reset">Reset</label><button id="reset" type="button">Show all</button></div>
+</div>
+<div class="legend"><b>Is it really a deal?</b><span class="pill real">Really a deal</span><span>40%+ off, or a reported all-time low</span><span class="pill fair">Fair</span><span>20–39% off</span><span class="pill weak">Weak</span><span>under 20% off — routine or bundle-only cut</span></div>
+</section>
+<p class="count" id="count"></p>
+<section class="grid" id="grid" aria-label="Deals"></section>
+</main>
+<footer>How to read this board: every price was read on Nov 28, 2026 at 17:56 UTC from the source named on its card, a deals source that names the store. Discounts are recomputed from the two prices shown. Store links open that store&rsquo;s search for the exact product name. Prices and stock can change before Cyber Monday — confirm the price on the store page before you buy. Sale windows: Amazon through Nov 30, Walmart and Target through Nov 29, Best Buy Black Friday sale through Nov 28 then Cyber Sunday &amp; Monday Nov 29–30.</footer>
+<div class="overlay" id="overlay"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<script>
+var CHECKED = "2026-11-28 17:56 UTC";
+var DEALS = [
+{id:"airpods-pro-3-amazon",title:"Apple AirPods Pro 3",store:"Amazon",category:"Audio",price:149,was:249,url:"https://www.amazon.com/s?k=Apple+AirPods+Pro+3",source:"9to5Toys, Amazon Cyber Monday weekend sale",note:"Reported as now live again at $100 off; source calls the $149 level the live Cyber Monday weekend price.",window:"Amazon Black Friday Week / Cyber Monday, Nov 19-30"},
+{id:"sony-xm5-bestbuy",title:"Sony WH-1000XM5",store:"Best Buy",category:"Audio",price:169.99,was:398,url:"https://www.bestbuy.com/site/searchpage.jsp?st=Sony+WH-1000XM5",source:"The Shortcut, Black Friday deals 2026",note:"Best Buy doorbuster list with prices checked Friday afternoon.",window:"Best Buy doorbusters, most end Nov 28"},
+{id:"beats-studio-pro-walmart",title:"Beats Studio Pro",store:"Walmart",category:"Audio",price:99,was:299,url:"https://www.walmart.com/search?q=Beats+Studio+Pro",source:"The Shortcut, Black Friday deals 2026",note:"Two-thirds off the usual price in Walmart's weekend event.",window:"Walmart Black Friday Deals, through Nov 29"},
+{id:"bose-qc-amazon",title:"Bose QuietComfort Wireless Headphones",store:"Amazon",category:"Audio",price:167,was:359,url:"https://www.amazon.com/s?k=Bose+QuietComfort+Wireless+Headphones",source:"Popular Science, early Cyber Monday deals",note:"Source flags it as more than half off Bose's over-ear travel staple.",window:"Early Cyber Monday, Amazon sale through Nov 30"},
+{id:"hisense-98qd5-bestbuy",title:"Hisense 98-inch QD5 (2026)",store:"Best Buy",category:"TV",price:799.99,was:2499.99,url:"https://www.bestbuy.com/site/searchpage.jsp?st=Hisense+98-inch+QD5",source:"The Shortcut, Black Friday deals 2026",note:"Largest dollar saving on this board; a 98-inch screen under $800.",window:"Best Buy doorbusters, most end Nov 28"},
+{id:"lg-c6-65-bestbuy",title:"LG 65-inch C6 OLED",store:"Best Buy",category:"TV",price:1399.99,was:2699.99,url:"https://www.bestbuy.com/site/searchpage.jsp?st=LG+65-inch+C6+OLED",source:"The Shortcut, Black Friday deals 2026",note:"OLED at close to half its usual price; also listed by Popular Science at the same prices.",window:"Best Buy doorbusters, most end Nov 28"},
+{id:"tcl-65-firetv-bestbuy",title:"TCL 65-inch 4K Fire TV",store:"Best Buy",category:"TV",price:229.99,was:469.99,url:"https://www.bestbuy.com/site/searchpage.jsp?st=TCL+65-inch+4K+Fire+TV",source:"Bee Bulletin, Black Friday deals 2026 still live",note:"$240 off in Best Buy's Black Friday Sale, re-checked Nov 27.",window:"Best Buy Black Friday Sale, Nov 19-28"},
+{id:"firetv-stick-4k-amazon",title:"Amazon Fire TV Stick 4K",store:"Amazon",category:"Streaming",price:19.99,was:59.99,url:"https://www.amazon.com/s?k=Fire+TV+Stick+4K",source:"The Shortcut, Black Friday deals 2026",note:"Cheapest way on this board to add 4K streaming to an older TV.",window:"Amazon Black Friday Week, through Nov 30"},
+{id:"switch2-bundle-walmart",title:"Nintendo Switch 2 Mario Kart World bundle",store:"Walmart",category:"Gaming",price:499,was:549.99,url:"https://www.walmart.com/search?q=Nintendo+Switch+2+Mario+Kart+World+bundle",source:"The Shortcut, Black Friday deals 2026",note:"Only the bundle is cut, by about 9% — a small saving, so the signal stays Weak.",window:"Walmart Black Friday Deals, through Nov 29"},
+{id:"quest-3s-walmart",title:"Meta Quest 3S 128GB",store:"Walmart",category:"Gaming",price:297,was:349.99,url:"https://www.walmart.com/search?q=Meta+Quest+3S+128GB",source:"The Shortcut, Black Friday deals 2026",note:"A modest cut on the 128GB headset, under 20% off.",window:"Walmart Black Friday Deals, through Nov 29"},
+{id:"galaxy-s26-ultra-amazon",title:"Samsung Galaxy S26 Ultra 256GB",store:"Amazon",category:"Phones",price:949.99,was:1399.99,url:"https://www.amazon.com/s?k=Samsung+Galaxy+S26+Ultra+256GB",source:"The Shortcut, Black Friday deals 2026",note:"$450 off; corroborated by 9to5Toys at $950 (Reg. $1,400).",window:"Amazon Black Friday Week, through Nov 30"},
+{id:"macbook-air-m5-amazon",title:"MacBook Air 13-inch M5 16GB/512GB",store:"Amazon",category:"Laptops",price:999,was:1299,url:"https://www.amazon.com/s?k=MacBook+Air+13-inch+M5+16GB+512GB",source:"9to5Toys, Amazon Cyber Monday weekend sale",note:"$300 off in the Cyber Monday weekend list updated Nov 28.",window:"Amazon Cyber Monday weekend, through Nov 30"},
+{id:"hp-omnibook5-bestbuy",title:"HP OmniBook 5 14-inch OLED",store:"Best Buy",category:"Laptops",price:449.99,was:799.99,url:"https://www.bestbuy.com/site/searchpage.jsp?st=HP+OmniBook+5+14-inch+OLED",source:"Bee Bulletin, Black Friday deals 2026 still live",note:"$350 off a 14-inch OLED touchscreen laptop in Best Buy's sale.",window:"Best Buy Black Friday Sale, Nov 19-28"},
+{id:"ipad-a16-target",title:"iPad (A16)",store:"Target",category:"Tablets",price:379.99,was:449.99,url:"https://www.target.com/s?searchTerm=iPad+A16",source:"The Shortcut, Black Friday deals 2026",note:"From-price at Target; about 16% off, so the signal is Weak.",window:"Target Black Friday sale, through Nov 29"},
+{id:"watch-series12-amazon",title:"Apple Watch Series 12 42mm",store:"Amazon",category:"Wearables",price:299,was:399,url:"https://www.amazon.com/s?k=Apple+Watch+Series+12+42mm",source:"9to5Toys, Amazon Cyber Monday weekend sale",note:"All-time low reported by the source at $100 off.",window:"Amazon Cyber Monday weekend, through Nov 30"},
+{id:"echo-studio-amazon",title:"Amazon Echo Studio",store:"Amazon",category:"Smart home",price:159.99,was:219.99,url:"https://www.amazon.com/s?k=Amazon+Echo+Studio",source:"The Shortcut, Black Friday deals 2026",note:"Amazon device deal at about 27% off its usual price.",window:"Amazon Black Friday Week, through Nov 30"},
+{id:"shark-powerdetect-bestbuy",title:"Shark PowerDetect Speed Cordless Vacuum",store:"Best Buy",category:"Home",price:199.99,was:499.99,url:"https://www.bestbuy.com/site/searchpage.jsp?st=Shark+PowerDetect+Speed+Cordless+Vacuum",source:"Bee Bulletin, Black Friday deals 2026 still live",note:"$300 off the cordless stick vacuum in Best Buy's Black Friday Sale.",window:"Best Buy Black Friday Sale, Nov 19-28"},
+{id:"staub-dutch-oven-amazon",title:"Staub 4-Quart Dutch Oven",store:"Amazon",category:"Kitchen",price:149.95,was:369.99,url:"https://www.amazon.com/s?k=Staub+4-Quart+Dutch+Oven",source:"Popular Science, early Cyber Monday deals",note:"French-made cast iron at nearly 60% off, per the source.",window:"Early Cyber Monday, Amazon sale through Nov 30"},
+{id:"asus-rog-oled-amazon",title:"ASUS ROG Swift OLED PG32UCDMR 32-inch",store:"Amazon",category:"Computing",price:899,was:1299.99,url:"https://www.amazon.com/s?k=ASUS+ROG+Swift+OLED+PG32UCDMR",source:"Popular Science, early Cyber Monday deals",note:"32-inch 4K 240Hz QD-OLED monitor, $401 off per the source.",window:"Early Cyber Monday, Amazon sale through Nov 30"},
+{id:"dewalt-atomic-homedepot",title:"DeWalt Atomic 20V Max 2-Tool Combo Kit",store:"Home Depot",category:"Tools",price:149,was:249,url:"https://www.homedepot.com/s/DeWalt%20Atomic%2020V%20Max%202-Tool%20Combo%20Kit",source:"Popular Science, early Cyber Monday deals",note:"Drill/driver and impact driver kit with two batteries, charger and bag.",window:"Early Cyber Monday tool deals"}
+];
+function money(n){return "$"+n.toFixed(2).replace(/\.00$/,"");}
+function discountPct(deal){return Math.round((deal.was-deal.price)/deal.was*1000)/10;}
+function savings(deal){return Math.round((deal.was-deal.price)*100)/100;}
+function signalFor(deal){
+  var pct=discountPct(deal);
+  var low=/all-time low|lowest/i.test(deal.note);
+  if(low){return {label:"Really a deal",cls:"real",reason:"The source reports this as an all-time low, and the two prices give "+pct+"% off."};}
+  if(pct>=40){return {label:"Really a deal",cls:"real",reason:pct+"% off the usual price is a deep cut, not a routine sale price."};}
+  if(pct>=20){return {label:"Fair",cls:"fair",reason:pct+"% off is a solid saving, but not the deepest cut on this board."};}
+  return {label:"Weak",cls:"weak",reason:"Only "+pct+"% off — a routine or bundle-only cut. Buy it for the product, not the discount."};}
+function filterDeals(deals,state){
+  var q=(state.q||"").toLowerCase();
+  return deals.filter(function(d){
+    if(q && (d.title+" "+d.store+" "+d.category).toLowerCase().indexOf(q)<0){return false;}
+    if(state.category && state.category!=="All" && d.category!==state.category){return false;}
+    if(state.store && state.store!=="All" && d.store!==state.store){return false;}
+    if(discountPct(d)<(state.minOff||0)){return false;}
+    return true;});}
+function sortDeals(list,sortKey){
+  var out=list.slice();
+  if(sortKey==="saving"){out.sort(function(a,b){return savings(b)-savings(a);});}
+  else if(sortKey==="price-low"){out.sort(function(a,b){return a.price-b.price;});}
+  else if(sortKey==="price-high"){out.sort(function(a,b){return b.price-a.price;});}
+  else{out.sort(function(a,b){return discountPct(b)-discountPct(a);});}
+  return out;}
+function statsFor(list){
+  if(!list.length){return {count:0,avg:0,biggest:0,stores:0};}
+  var sum=0,big=0,seen={};
+  list.forEach(function(d){sum+=discountPct(d);if(savings(d)>big){big=savings(d);}seen[d.store]=1;});
+  return {count:list.length,avg:Math.round(sum/list.length*10)/10,biggest:big,stores:Object.keys(seen).length};}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function cardHtml(d){
+  var sig=signalFor(d);
+  return '<article class="card"><div class="meta"><span>'+esc(d.category)+'</span><span class="store">'+esc(d.store)+'</span></div>'
+  +'<h3>'+esc(d.title)+'</h3>'
+  +'<div class="prices"><span class="price">'+money(d.price)+'</span><span class="was">was '+money(d.was)+'</span><span class="off">'+discountPct(d)+'% off</span></div>'
+  +'<div class="save">You save '+money(savings(d))+'</div>'
+  +'<div><span class="pill '+sig.cls+'">'+sig.label+'</span></div>'
+  +'<p class="note">'+esc(d.note)+'</p>'
+  +'<p class="checked">Price read '+CHECKED+'<br>Source: '+esc(d.source)+'</p>'
+  +'<div class="actions"><button type="button" data-detail="'+d.id+'">Details</button><a href="'+d.url+'" target="_blank" rel="noopener">View at '+esc(d.store)+'</a></div></article>';}
+function detailHtml(d){
+  var sig=signalFor(d);
+  return '<div class="meta"><span>'+esc(d.category)+'</span><span class="store">'+esc(d.store)+'</span></div>'
+  +'<h2>'+esc(d.title)+'</h2>'
+  +'<div class="prices"><span class="price">'+money(d.price)+'</span><span class="was">was '+money(d.was)+'</span><span class="off">'+discountPct(d)+'% off</span></div>'
+  +'<p><span class="pill '+sig.cls+'">'+sig.label+'</span></p>'
+  +'<p class="note"><b>Why this signal:</b> '+esc(sig.reason)+'</p>'
+  +'<table><tr><th>Sale price</th><td>'+money(d.price)+'</td></tr>'
+  +'<tr><th>Usual price</th><td>'+money(d.was)+'</td></tr>'
+  +'<tr><th>You save</th><td>'+money(savings(d))+' ('+discountPct(d)+'% off, recomputed from the two prices)</td></tr>'
+  +'<tr><th>Price read</th><td>'+CHECKED+'</td></tr>'
+  +'<tr><th>Where it was read</th><td>'+esc(d.source)+'</td></tr>'
+  +'<tr><th>Sale window</th><td>'+esc(d.window)+'</td></tr></table>'
+  +'<p class="note">'+esc(d.note)+' Confirm the live price on the store page before you buy — prices can change before Cyber Monday.</p>'
+  +'<a class="biglink" href="'+d.url+'" target="_blank" rel="noopener">View at '+esc(d.store)+'</a> '
+  +'<button type="button" class="light" id="closeDetail">Back to board</button>';}
+function uniq(key){var seen={},out=[];DEALS.forEach(function(d){if(!seen[d[key]]){seen[d[key]]=1;out.push(d[key]);}});return out.sort();}
+function initBoard(){
+  var q=document.getElementById("q"),cat=document.getElementById("cat"),store=document.getElementById("store"),minoff=document.getElementById("minoff"),sort=document.getElementById("sort");
+  if(!q){return;}
+  cat.innerHTML='<option>All</option>'+uniq("category").map(function(c){return '<option>'+esc(c)+'</option>';}).join("");
+  store.innerHTML='<option>All</option>'+uniq("store").map(function(s){return '<option>'+esc(s)+'</option>';}).join("");
+  var params=new URLSearchParams(location.search);
+  if(params.get("q")){q.value=params.get("q");}
+  if(params.get("cat")){cat.value=params.get("cat");}
+  if(params.get("store")){store.value=params.get("store");}
+  if(params.get("minoff")){minoff.value=params.get("minoff");}
+  if(params.get("sort")){sort.value=params.get("sort");}
+  function render(){
+    var state={q:q.value,category:cat.value,store:store.value,minOff:Number(minoff.value),sort:sort.value};
+    var list=sortDeals(filterDeals(DEALS,state),state.sort);
+    var st=statsFor(list);
+    document.getElementById("stats").innerHTML='<div class="stat"><b>'+st.count+'</b><small>deals shown</small></div><div class="stat"><b>'+st.stores+'</b><small>stores</small></div><div class="stat"><b>'+st.avg+'%</b><small>average discount</small></div><div class="stat"><b>'+money(st.biggest)+'</b><small>biggest saving</small></div>';
+    document.getElementById("count").textContent=list.length+" of "+DEALS.length+" checked deals shown · sorted by "+sort.options[sort.selectedIndex].text.toLowerCase();
+    document.getElementById("grid").innerHTML=list.length?list.map(cardHtml).join(""):'<div class="empty">No checked deal matches those filters. Widen the discount or clear the search.</div>';
+    var btns=document.querySelectorAll("[data-detail]");
+    btns.forEach(function(b){b.addEventListener("click",function(){openDetail(b.getAttribute("data-detail"));});});
+  }
+  function openDetail(id){
+    var d=null;DEALS.forEach(function(x){if(x.id===id){d=x;}});
+    if(!d){return;}
+    document.getElementById("sheet").innerHTML=detailHtml(d);
+    document.getElementById("overlay").className="overlay open";
+    document.getElementById("closeDetail").addEventListener("click",function(){document.getElementById("overlay").className="overlay";});
+  }
+  [q,cat,store,minoff,sort].forEach(function(el){el.addEventListener("input",render);el.addEventListener("change",render);});
+  document.getElementById("reset").addEventListener("click",function(){q.value="";cat.value="All";store.value="All";minoff.value="0";sort.value="discount";render();});
+  document.getElementById("overlay").addEventListener("click",function(e){if(e.target.id==="overlay"){e.target.className="overlay";}});
+  render();
+  if(params.get("view")==="detail"&&params.get("id")){openDetail(params.get("id"));}
+}
+if(typeof document!=="undefined"&&document.getElementById){initBoard();}
+</script>
+</body>
+</html>
